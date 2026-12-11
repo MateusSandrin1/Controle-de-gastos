@@ -19,3 +19,14 @@ export function converterParaCentavos(texto) {
   }
   return { valido: true, valorCentavos }
 }
+
+export function formatarReais(valorCentavos) {
+  return (valorCentavos / 100)
+    .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+    .replace(/\u00A0/g, ' ')
+}
+
+export function formatarData(texto) {
+  const [ano, mes, dia] = texto.split('-')
+  return `${dia}/${mes}/${ano}`
+}

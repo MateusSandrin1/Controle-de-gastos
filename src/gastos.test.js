@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest'
-import { calcularTotal, converterParaCentavos } from './gastos.js'
+import { calcularTotal, converterParaCentavos, formatarReais, formatarData } from './gastos.js'
 
 test('lista vazia devolve 0', () => {
   expect(calcularTotal([])).toBe(0)
@@ -60,4 +60,28 @@ test('zero e negativo são inválidos', () => {
 
 test('mais de duas casas decimais mostra a mensagem certa', () => {
   expect(converterParaCentavos('19.999')).toEqual({ valido: false, erro: 'No máximo duas casas decimais' })
+})
+
+test('8540 centavos vira R$ 85,40', () => {
+  expect(formatarReais(8540)).toBe('R$ 85,40')
+})
+
+test('zero centavos vira R$ 0,00', () => {
+  expect(formatarReais(0)).toBe('R$ 0,00')
+})
+
+test('1 centavo vira R$ 0,01', () => {
+  expect(formatarReais(1)).toBe('R$ 0,01')
+})
+
+test('valor com milhar usa ponto e vírgula', () => {
+  expect(formatarReais(123456)).toBe('R$ 1.234,56')
+})
+
+test('2026-12-03 vira 03/12/2026', () => {
+  expect(formatarData('2026-12-03')).toBe('03/12/2026')
+})
+
+test('dia e mês com zero à esquerda são mantidos', () => {
+  expect(formatarData('2027-01-09')).toBe('09/01/2027')
 })
